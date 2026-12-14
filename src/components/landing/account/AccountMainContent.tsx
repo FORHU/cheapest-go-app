@@ -8,6 +8,51 @@ import { clientFetch } from '@/lib/api/client';
 import { toast } from 'sonner';
 import { useTranslations } from 'next-intl';
 
+interface AccountPasswordFieldProps {
+    field: 'currentPassword' | 'newPassword' | 'confirmPassword';
+    value: string;
+    onChange: (value: string) => void;
+    hint?: string;
+}
+
+function AccountPasswordField({ field, value, onChange, hint }: AccountPasswordFieldProps) {
+    const [visible, setVisible] = useState(false);
+    const id = React.useId();
+    const t = useTranslations('account.security');
+    const label = t(field);
+    const Icon = visible ? EyeOff : Eye;
+
+    return (
+        <div>
+            <label htmlFor={id} className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                {label}
+            </label>
+            <div className="relative">
+                <input
+                    id={id}
+                    type={visible ? 'text' : 'password'}
+                    autoComplete={field === 'currentPassword' ? 'current-password' : 'new-password'}
+                    aria-describedby={hint ? `${id}-hint` : undefined}
+                    value={value}
+                    onChange={(event) => onChange(event.target.value)}
+                    className="w-full px-4 py-3 pr-12 rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+                <button
+                    type="button"
+                    aria-label={t('showField', { field: label })}
+                    aria-pressed={visible}
+                    aria-controls={id}
+                    onClick={() => setVisible((previous) => !previous)}
+                    className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-lg text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 focus-visible:outline-2 focus-visible:outline-blue-500"
+                >
+                    <Icon className="w-5 h-5" aria-hidden="true" />
+                </button>
+            </div>
+            {hint && <p id={`${id}-hint`} className="text-xs text-slate-500 mt-1">{hint}</p>}
+        </div>
+    );
+}
+
 interface AccountMainContentProps {
     user: UserType;
     activeSection?: string;
@@ -27,8 +72,6 @@ export const AccountMainContent: React.FC<AccountMainContentProps> = ({ user, ac
     const [currentPassword, setCurrentPassword] = useState('');
     const [newPassword, setNewPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
-    const [showCurrentPassword, setShowCurrentPassword] = useState(false);
-    const [showNewPassword, setShowNewPassword] = useState(false);
     const [passwordSaving, setPasswordSaving] = useState(false);
 
     // Notification state
@@ -152,60 +195,14 @@ export const AccountMainContent: React.FC<AccountMainContentProps> = ({ user, ac
                         <h3 className="text-[clamp(0.9375rem,2vw,1.125rem)] font-semibold text-slate-900 dark:text-white mb-4">{t('security.changePassword')}</h3>
 
                         <form onSubmit={handlePasswordSubmit} className="space-y-4 max-w-md">
-                            <div>
-                                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
-                                    {t('security.currentPassword')}
-                                </label>
-                                <div className="relative">
-                                    <input
-                                        type={showCurrentPassword ? 'text' : 'password'}
-                                        value={currentPassword}
-                                        onChange={(e) => setCurrentPassword(e.target.value)}
-                                        className="w-full px-4 py-3 pr-12 rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                                    />
-                                    <button
-                                        type="button"
-                                        onClick={() => setShowCurrentPassword(!showCurrentPassword)}
-                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
-                                    >
-                                        {showCurrentPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div>
-                                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
-                                    {t('security.newPassword')}
-                                </label>
-                                <div className="relative">
-                                    <input
-                                        type={showNewPassword ? 'text' : 'password'}
-                                        value={newPassword}
-                                        onChange={(e) => setNewPassword(e.target.value)}
-                                        className="w-full px-4 py-3 pr-12 rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                                    />
-                                    <button
-                                        type="button"
-                                        onClick={() => setShowNewPassword(!showNewPassword)}
-                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
-                                    >
-                                        {showNewPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-                                    </button>
-                                </div>
-                                <p className="text-xs text-slate-500 mt-1">{t('security.newPasswordHint')}</p>
-                            </div>
-
-                            <div>
-                                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
-                                    {t('security.confirmPassword')}
-                                </label>
-                                <input
-                                    type="password"
-                                    value={confirmPassword}
-                                    onChange={(e) => setConfirmPassword(e.target.value)}
-                                    className="w-full px-4 py-3 rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                                />
-                            </div>
+                            <AccountPasswordField field="currentPassword" value={currentPassword} onChange={setCurrentPassword} />
+                            <AccountPasswordField
+                                field="newPassword"
+                                value={newPassword}
+                                onChange={setNewPassword}
+                                hint={t('security.newPasswordHint')}
+                            />
+                            <AccountPasswordField field="confirmPassword" value={confirmPassword} onChange={setConfirmPassword} />
 
                             <div className="pt-4">
                                 <button
