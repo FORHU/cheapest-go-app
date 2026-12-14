@@ -68,6 +68,7 @@
             "changePassword": "パスワードの変更",
             "confirmPassword": "新しいパスワードの確認",
             "currentPassword": "現在のパスワード",
+            "showField": "{field}を表示",
             "emailCannotChange": "メールアドレスは変更できません",
             "fillAllPasswordFields": "すべてのパスワード項目を入力してください",
             "heading": "セキュリティ設定",
