@@ -68,6 +68,7 @@
             "changePassword": "비밀번호 변경",
             "confirmPassword": "새 비밀번호 확인",
             "currentPassword": "현재 비밀번호",
+            "showField": "{field} 표시",
             "emailCannotChange": "이메일은 변경할 수 없습니다",
             "fillAllPasswordFields": "모든 비밀번호 필드를 입력해 주세요",
             "heading": "보안 설정",

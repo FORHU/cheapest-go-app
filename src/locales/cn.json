@@ -68,6 +68,7 @@
             "changePassword": "更改密码",
             "confirmPassword": "确认新密码",
             "currentPassword": "当前密码",
+            "showField": "显示{field}",
             "emailCannotChange": "电子邮件无法更改",
             "fillAllPasswordFields": "请填写所有密码字段",
             "heading": "安全设置",

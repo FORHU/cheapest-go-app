@@ -71,6 +71,7 @@
             "changePassword": "Change Password",
             "confirmPassword": "Confirm New Password",
             "currentPassword": "Current Password",
+            "showField": "Show {field}",
             "emailCannotChange": "Email cannot be changed",
             "fillAllPasswordFields": "Please fill in all password fields",
             "heading": "Security Settings",
